@@ -101,6 +101,12 @@ Timed bring-up progress:
 - Host features: flicker-free software performance HUD, internal resolution selector 1x–4K, fullscreen, resizable aspect-fit window, priority-aware thread scheduler, proper lightweight mutexes, fixed/FPL allocators, PSMF movie-skip state machine, 5-second thread-state watchdog in the log.
 - Known gaps at this point: creating the save file currently ends in the game's "Memory Stick was ejected" dialog (profile works in memory; choosing "No / Continue without saving" reaches the main menu and gameplay); intro movies are skipped by the PSMF stub; audio is silent; several PSP services are stubs.
 
+## Timeline (timed bring-up, Owner's clock)
+
+- Task start: 2026-12-17 04:45:20 CST.
+- Initial repository push (`a423e12`, host runtime + launcher + scripts + provenance): **51 minutes elapsed**.
+- Later commits record the elapsed time the Owner gives before each push.
+
 ## License and provenance
 
 Our host runtime, launcher, scripts and helper are licensed **GPL-3.0-or-later** (see `LICENSE`). They are original work (the host runtime reused from our UNI port), and the external tools are not bundled and remain under their own terms. See [PROVENANCE.md](PROVENANCE.md).
