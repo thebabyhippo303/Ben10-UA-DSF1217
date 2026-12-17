@@ -9,9 +9,23 @@ A Linux native static-recomp test port of **Ben 10: Ultimate Alien – Cosmic De
 
 License: **GPL-3.0** for our contributions. Official tooling lives in its own repositories. See [PROVENANCE.md](PROVENANCE.md).
 
-## No game code or assets are in this repository
+[Quick start](#quick-start) · [Launcher](#launcher) · [Controls](#controls) · [Current status](#current-status)
 
-This repo contains **only our own source and scripts**. It ships no ISO, no decrypted executable, no lifted core, no decrypted data and no third-party binaries. The build scripts derive everything locally from **your own copy of the game disc** and the official tooling installed on your machine.
+## The Catacombs gameplay
+
+<p align="center">
+  <a href="docs/screenshots/catacombs.png"><img src="docs/screenshots/catacombs.png" width="49%" alt="Ben faces the torchlit passage at the start of The Catacombs"></a>
+  <a href="docs/screenshots/heavy-strike.png"><img src="docs/screenshots/heavy-strike.png" width="49%" alt="Ben swings a heavy fist after changing into a large brown alien"></a>
+  <br>
+  <a href="docs/screenshots/shell-attack.png"><img src="docs/screenshots/shell-attack.png" width="49%" alt="Ben attacks in a green, armored alien form"></a>
+  <a href="docs/screenshots/transformation.png"><img src="docs/screenshots/transformation.png" width="49%" alt="A green flash surrounds Ben as he changes into a new alien form"></a>
+</p>
+
+The Linux port captured Ben and three of his alien forms in the first mission at **2× resolution (960 × 544)**. Select a screenshot to open it at full size.
+
+## Bring your own disc
+
+This repository includes source, scripts and screenshots. It ships no ISO, no decrypted executable, no lifted core, no decrypted data and no third-party binaries. The build scripts derive everything locally from **your own copy of the game disc** and the official tooling installed on your machine.
 
 ## Requirements
 
@@ -48,6 +62,10 @@ Individual steps:
 | `scripts/launcher.sh` | Opens the GTK3 graphical launcher: PLAY, Choose ISO, Build core, internal resolution, window size, fullscreen, HUD, Controls and About dialogs |
 
 All generated data stays under `work/`, `lift/`, `build/` and `tools/`, which are git-ignored.
+
+## Launcher
+
+![The Ben 10 GTK launcher with the core and renderer ready, 2× resolution selected and Play enabled](docs/screenshots/launcher.png)
 
 ## Controls
 
