@@ -105,6 +105,7 @@ Timed bring-up progress:
 
 - Task start: 2026-12-17 04:45:20 CST.
 - Initial repository push (`a423e12`, host runtime + launcher + scripts + provenance): **51 minutes elapsed**.
+- At **51 minutes**, the estimated DeepSeek V4.1 Flash API cost was **$1.37 USD**. We prorated the $6.73 combined total across the 251 timed minutes for [UNI](https://github.com/thebabyhippo303/UNI-PSP-RECOMP-DEEPSEEK1217) and Ben 10.
 - Later commits record the elapsed time the Owner gives before each push.
 
 ## License and provenance
