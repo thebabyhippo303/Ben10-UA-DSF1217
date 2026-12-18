@@ -72,6 +72,7 @@ All generated data stays under `work/`, `lift/`, `build/` and `tools/`, which ar
 | PSP | Key |
 |---|---|
 | D-pad | Arrow keys |
+| Analog stick | `I` / `J` / `K` / `L` (north, west, south, east) |
 | Cross (confirm / attack / select) | `Z` or `Space` |
 | Circle | `X` |
 | Square | `A` |
