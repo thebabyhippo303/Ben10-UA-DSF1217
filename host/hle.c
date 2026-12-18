@@ -951,7 +951,20 @@ int hle_call(NimbusPspCtx* c, uint32_t nid) {
     { static int lg = 0; if (lg++ < 24) machine_log(m, "[io] devctl '%s' cmd=%08x in=%08x inlen=%u out=%08x outlen=%u\n", p, cmd, in, inlen, out, outlen); }
     if (!strncasecmp(p, "ms", 2) || !strncasecmp(p, "fatms", 5)) {
       if (cmd == 0x02425823u) { if (outlen >= 4 && out) wr32(m, out, 1); RET(0); }
-      if (cmd == 0x02415821u || cmd == 0x02415822u) RET(0);
+      if (cmd == 0x02415821u) {
+        // Registering the insert/eject callback: as PPSSPP, report the stick as inserted at once (the callback's
+        // count 1, event 1 = inserted, its common argument). Ben 10 otherwise takes the stick for ejected and
+        // refuses to save.
+        const uint32_t cbid = (inlen >= 4 && in) ? rd32(m, in) : 0;
+        for (int i = 0; cbid && m->current && i < HOST_MAX_CB; i++)
+          if (m->cb[i].used && m->cb[i].uid == (int)cbid) {
+            machine_log(m, "[io] ms callback %u: inserted\n", cbid);
+            hle_run_guest_nested(&m->current->ctx, m->cb[i].entry, NIMBUS_PSP_PC_CALLBACK_RETURN, 1, 1, m->cb[i].common, 0);
+            break;
+          }
+        RET(0);
+      }
+      if (cmd == 0x02415822u) RET(0);
       if (cmd == 0x02425818u) {
         if (inlen >= 4 && in) {
           uint32_t ptr = rd32(m, in);
