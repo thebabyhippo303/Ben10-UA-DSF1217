@@ -118,7 +118,9 @@ Timed bring-up progress:
 
 - Boots through the legal screen, title logo, save/profile flow, main menu, NEW GAME mission/form select, and into the first 3D mission **The Catacombs** with working GE rendering, input, alien transform and 60+ fps.
 - Host features: flicker-free software performance HUD, internal resolution selector 1x–4K, fullscreen, resizable aspect-fit window, priority-aware thread scheduler, proper lightweight mutexes, fixed/FPL allocators, PSMF movie-skip state machine, 5-second thread-state watchdog in the log.
-- Known gaps at this point: creating the save file currently ends in the game's "Memory Stick was ejected" dialog (profile works in memory; choosing "No / Continue without saving" reaches the main menu and gameplay); intro movies are skipped by the PSMF stub; audio is silent; several PSP services are stubs.
+- Saving works: the host now reports the Memory Stick as inserted when the game registers its insert/eject callback (it waited for that and reported "Memory Stick was ejected" before); the 384 KB save is created and the profile screen follows.
+- The analog stick works (`I` / `J` / `K` / `L`): Ben walks the Catacombs with it.
+- Known gaps at this point: intro movies are skipped by the PSMF stub; audio is silent; several PSP services are stubs.
 
 ## Timeline (timed bring-up, Owner's clock)
 
